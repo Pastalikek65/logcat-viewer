@@ -15,6 +15,8 @@ logcat-viewer   # needs READ_LOGS permission or root, falls back to dmesg/ps
 
 Works offline, single binary, `bubbletea` `j/k` `q`.
 
+![demo](https://raw.githubusercontent.com/Pastalikek65/logcat-viewer/main/demo.gif)
+
 ## Install (Termux)
 
 ```bash
