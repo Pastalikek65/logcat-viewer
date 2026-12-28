@@ -1,8 +1,38 @@
 version: 2
 project_name: logcat-viewer
+
 before:
-  hooks: [go mod tidy, go vet ./...]
+  hooks:
+    - go mod tidy
+    - go vet ./...
+
 builds:
-  - {id: logcat-viewer, main: ., binary: logcat-viewer, env: [CGO_ENABLED=0], goos: [linux, android, darwin], goarch: [amd64, arm64], ignore: [{goos: android, goarch: amd64}], ldflags: [-s -w -X main.version={{.Version}}], flags: [-trimpath]}
-archives: [{id: binaries, builds: [logcat-viewer], name_template: "logcat-viewer-{{ .Os }}-{{ .Arch }}", format: binary}]
-checksum: {name_template: "checksums.txt"}
+  - id: logcat-viewer
+    main: .
+    binary: logcat-viewer
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - android
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    ignore:
+      - goos: android
+        goarch: amd64
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+    flags:
+      - -trimpath
+
+archives:
+  - id: binaries
+    builds:
+      - logcat-viewer
+    name_template: "logcat-viewer-{{ .Os }}-{{ .Arch }}"
+    format: binary
+
+checksum:
+  name_template: "checksums.txt"
